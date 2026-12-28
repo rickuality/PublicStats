@@ -37,7 +37,7 @@
     box-shadow: 0 2px 10px rgba(0,0,0,0.18);
   }
   header {
-    background: var(--header-bg); border-bottom: 3px solid var(--accent); padding: 14px 24px;
+    background: var(--header-bg); border-bottom: 3px solid var(--accent); padding: 14px 28px;
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
   }
   header h1 { margin: 0; font-size: 22px; }
@@ -56,19 +56,26 @@
     background: var(--accent); color: #fff; padding: 7px 14px; border-radius: 6px;
     font-weight: bold; font-size: 13px; cursor: pointer; border: none;
   }
-  nav { background: var(--header-bg); border-bottom: 1px solid var(--border); padding: 0 20px; display: flex; gap: 4px; overflow-x: auto; }
+  nav { background: var(--header-bg); border-bottom: 1px solid var(--border); padding: 0 24px; display: flex; gap: 4px; overflow-x: auto; }
   .tab {
     background: none; border: none; color: var(--muted); padding: 12px 16px;
     font-size: 14px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap;
   }
   .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
-  .wrap { max-width: 1280px; margin: 20px auto; padding: 0 16px; }
+
+  /* Default compact width; expands only for Historical Leaders & Position Guide */
+  .wrap { width: 100%; max-width: 1280px; margin: 18px auto; padding: 0 20px; transition: max-width 0.15s ease; }
+  .wrap.wide-view { max-width: 1600px; padding: 0 28px; }
+
   .view { display: none; }
   .view.active { display: block; }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
-  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+    max-width: 1240px; margin: 0 auto 16px auto;
+  }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; }
   .kpi small { color: var(--muted); text-transform: uppercase; font-size: 11px; }
-  .kpi strong { display: block; font-size: 22px; margin-top: 4px; }
+  .kpi strong { display: block; font-size: 20px; margin-top: 3px; }
   .kpi span { font-size: 12px; color: var(--accent); }
   .bar {
     background: var(--card); border: 1px solid var(--border); border-radius: 8px;
@@ -82,11 +89,61 @@
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
   .card-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
   .card-head h2 { margin: 0; font-size: 16px; }
-  .scroll { overflow-x: auto; max-height: 620px; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
-  th { background: var(--th-bg); color: var(--muted); font-size: 12px; text-transform: uppercase; position: sticky; top: 0; cursor: pointer; }
-  tbody tr:hover { background: var(--hover); cursor: pointer; }
+  .scroll { overflow-x: auto; max-height: 68vh; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; }
+  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { background: var(--th-bg); color: var(--muted); font-size: 11.5px; text-transform: uppercase; position: sticky; top: 0; cursor: pointer; z-index: 2; }
+  tbody tr:hover td { background: var(--hover); }
+  tbody tr { cursor: pointer; }
+
+  /* Frozen left columns for Historical Leaders (Rank through Peak Year) */
+  .hist-main td.sticky-col, .hist-main th.sticky-col {
+    position: sticky;
+    z-index: 3;
+    background: var(--card);
+  }
+  .hist-main th.sticky-col {
+    z-index: 5;
+    background: var(--th-bg);
+  }
+  .hist-main tbody tr:hover td.sticky-col {
+    background: var(--hover);
+  }
+  .hist-main .freeze-end {
+    border-right: 2px solid var(--accent);
+    box-shadow: 4px 0 8px rgba(0,0,0,0.22);
+  }
+  .hist-main th.yr-hdr {
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .hist-main th.yr-hdr:hover {
+    background: rgba(249, 115, 22, 0.22);
+    color: var(--text);
+  }
+  .hist-main th.yr-hdr.expanded {
+    background: rgba(249, 115, 22, 0.24);
+    color: var(--text);
+    border-bottom: 2px solid var(--accent);
+  }
+  .hist-main th.stage-sub {
+    text-align: center;
+    font-size: 10.5px;
+    color: var(--accent);
+    background: var(--s5-bg);
+    padding: 9px 8px;
+  }
+  .hist-main td.stage-val {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    background: rgba(249, 115, 22, 0.04);
+    padding: 9px 8px;
+  }
+
+  /* Profile historical table */
   .hist-tbl { table-layout: fixed; width: 100%; }
   .hist-tbl th, .hist-tbl td {
     text-align: center;
@@ -100,7 +157,8 @@
     padding: 10px 8px;
   }
   .hist-tbl th:first-child, .hist-tbl td:first-child { text-align: left; }
-  .ovr { display: inline-block; min-width: 36px; text-align: center; padding: 3px 7px; border-radius: 5px; font-weight: 800; }
+
+  .ovr { display: inline-block; min-width: 34px; text-align: center; padding: 3px 6px; border-radius: 5px; font-weight: 800; }
   .t90 { background: rgba(168,85,247,0.2); color: #9333ea; border: 1px solid #a855f7; }
   .t85 { background: rgba(234,179,8,0.2); color: #b45309; border: 1px solid #eab308; }
   .t80 { background: rgba(239,68,68,0.2); color: #dc2626; border: 1px solid #ef4444; }
@@ -163,7 +221,7 @@
   </nav>
 </div>
 
-<div class="wrap">
+<div class="wrap" id="main-wrap">
   <div class="kpis" id="kpi-row" style="display:none;">
     <div class="kpi"><small>#1 Projected Player</small><strong id="k-p1">-</strong><span id="k-p1s">-</span></div>
     <div class="kpi"><small>#1 West Power</small><strong id="k-w1">-</strong><span id="k-w1s">-</span></div>
@@ -317,17 +375,25 @@
   <!-- 6. HISTORICAL LEADERS -->
   <div id="v-hist" class="view">
     <div class="bar">
-      <input type="text" id="q-hist" placeholder="Search player or draft year..." oninput="drawHist()">
+      <input type="text" id="q-hist" placeholder="Search player or draft..." oninput="drawHist()">
+      <select id="f-hist-draft" onchange="drawHist()">
+        <option value="ALL">All Draft Years</option>
+      </select>
       <select id="s-hist" onchange="drawHist()">
-        <option value="cartot">Sort by Career Total (CARTOT)</option>
-        <option value="high">Sort by Peak Rating (HIGH)</option>
+        <option value="cartot">Sort by Career Total</option>
+        <option value="high">Sort by Peak Rating</option>
       </select>
     </div>
     <div class="card">
-      <div class="card-head"><h2>Historical Career &amp; Peak Ratings (Click any player for profile)</h2></div>
+      <div class="card-head">
+        <h2>Historical Career &amp; Peak Ratings</h2>
+        <span id="hist-hint" style="font-size:12px;color:var(--muted);">Click any year header (e.g. 2016-17) to expand/collapse stage columns to the left for all players</span>
+      </div>
       <div class="scroll">
-        <table>
-          <thead><tr><th>Rank</th><th>Player</th><th>Draft</th><th>Career Total (CARTOT)</th><th>Peak Rating (HIGH)</th><th>Peak Year</th></tr></thead>
+        <table class="hist-main" id="tbl-hist-main">
+          <thead id="th-hist">
+            <tr><th>Rank</th><th>Player</th><th>Draft</th><th>Career Total</th><th>Peak Rating</th><th>Peak Year</th></tr>
+          </thead>
           <tbody id="tb-hist"><tr><td colspan="6" style="text-align:center;padding:30px;color:var(--muted);">Upload file to view.</td></tr></tbody>
         </table>
       </div>
@@ -400,9 +466,10 @@ const DEFAULT_GUIDE = {
   SF: { ht: 79.0, wt: 222, n: 0 }, PF: { ht: 81.0, wt: 235, n: 0 }, C: { ht: 83.5, wt: 252, n: 0 }
 };
 
-let db27 = [], dbHist = [], west = [], east = [], posGuide = JSON.parse(JSON.stringify(DEFAULT_GUIDE));
+let db27 = [], dbHist = [], histYears = [], west = [], east = [], posGuide = JSON.parse(JSON.stringify(DEFAULT_GUIDE));
 let sortState = { col: 'rtg', asc: false };
 let lastTabId = 'ratings';
+let expandedYears = new Set();
 
 function toggleTheme() {
   const isLight = document.body.classList.toggle('light');
@@ -438,6 +505,16 @@ function formatSeasonLabel(yy) {
   if (isNaN(y)) return yy;
   const endYr = y <= 30 ? 2000 + y : 1900 + y;
   return (endYr - 1) + '-' + String(endYr).slice(-2);
+}
+function parseDraftYear(draftStr) {
+  const s = str(draftStr).toUpperCase();
+  if (!s || s === '-') return null;
+  const m = s.match(/(?:UD)?(\d{2,4})/);
+  if (!m) return null;
+  const digits = m[1];
+  if (digits.length === 4) return parseInt(digits, 10);
+  const y = parseInt(digits, 10);
+  return y <= 30 ? 2000 + y : 1900 + y;
 }
 
 function parseHistSeasons(headers, row, endCol) {
@@ -511,7 +588,7 @@ function splitCSV(line) {
 }
 
 function loadRows(rows, name) {
-  db27 = []; dbHist = []; west = []; east = [];
+  db27 = []; dbHist = []; west = []; east = []; expandedYears = new Set();
   let section = '', histHeaders = [];
 
   for (let i = 0; i < rows.length; i++) {
@@ -560,10 +637,13 @@ function loadRows(rows, name) {
             if (vals.length === 3) {
               const hiVal = num(vals[1]);
               const hi = isNaN(hiVal) ? 60 : hiVal;
+              const seasons = parseHistSeasons(histHeaders, c, k);
+              const seasonMap = {};
+              seasons.forEach(s => { seasonMap[s.sortYr] = s; });
               dbHist.push({
-                rk: rk, player: c1, draft: c2 || '-',
+                rk: rk, player: c1, draft: c2 || '-', draftYr: parseDraftYear(c2),
                 cartot: num(vals[0]) || 0, high: hi, ovr: Math.round(hi), yr: str(vals[2]),
-                seasons: parseHistSeasons(histHeaders, c, k)
+                seasons: seasons, seasonMap: seasonMap
               });
               break;
             }
@@ -572,6 +652,10 @@ function loadRows(rows, name) {
       }
     }
   }
+
+  const yrSet = {};
+  dbHist.forEach(h => h.seasons.forEach(s => { yrSet[s.sortYr] = s.season; }));
+  histYears = Object.keys(yrSet).map(k => ({ sortYr: parseInt(k, 10), label: yrSet[k] })).sort((a, b) => a.sortYr - b.sortYr);
 
   const posGroups = {};
   db27.slice().sort((a, b) => b.rtg - a.rtg).forEach(p => {
@@ -638,6 +722,17 @@ function initSelects() {
     const o1 = document.createElement('option'); o1.value = t; o1.textContent = label; ft.appendChild(o1);
     const o2 = document.createElement('option'); o2.value = t; o2.textContent = label; sr.appendChild(o2);
   });
+
+  const dySet = {};
+  dbHist.forEach(h => { if (h.draftYr) dySet[h.draftYr] = true; });
+  const dys = Object.keys(dySet).map(Number).sort((a, b) => b - a);
+  const fhd = document.getElementById('f-hist-draft');
+  fhd.innerHTML = '<option value="ALL">All Draft Years</option>';
+  dys.forEach(y => {
+    const o = document.createElement('option'); o.value = String(y); o.textContent = y + ' Draft Class';
+    fhd.appendChild(o);
+  });
+
   const c1 = document.getElementById('cmp-1'), c2 = document.getElementById('cmp-2');
   c1.innerHTML = ''; c2.innerHTML = '';
   db27.slice(0, 250).forEach((p, i) => {
@@ -866,22 +961,140 @@ function drawGuide() {
   }
 }
 
+function applyHistStickyOffsets() {
+  const thRow = document.querySelector('#th-hist tr');
+  if (!thRow) return;
+  const stickyCount = 6;
+  const lefts = [];
+  let acc = 0;
+  for (let i = 0; i < stickyCount; i++) {
+    lefts.push(acc);
+    const cell = thRow.children[i];
+    if (cell) acc += cell.getBoundingClientRect().width;
+  }
+  const rows = document.querySelectorAll('#tbl-hist-main tr');
+  rows.forEach(r => {
+    for (let i = 0; i < stickyCount; i++) {
+      const c = r.children[i];
+      if (!c) continue;
+      c.style.left = lefts[i] + 'px';
+    }
+  });
+}
+
 function drawHist() {
+  const th = document.getElementById('th-hist');
   const tb = document.getElementById('tb-hist');
   if (!dbHist.length) return;
   const q = document.getElementById('q-hist').value.toLowerCase();
+  const dy = document.getElementById('f-hist-draft').value;
   const s = document.getElementById('s-hist').value;
-  let list = dbHist.filter(p => p.player.toLowerCase().indexOf(q) !== -1 || p.draft.toLowerCase().indexOf(q) !== -1);
+  const showYrs = true;
+
+  document.getElementById('hist-hint').textContent = showYrs
+    ? 'Click any year header (e.g. 2016-17) to expand/collapse stage columns to the left for all players'
+    : 'Click any player for full profile';
+
+  let list = dbHist.filter(p => {
+    if (q && p.player.toLowerCase().indexOf(q) === -1 && p.draft.toLowerCase().indexOf(q) === -1) return false;
+    if (dy !== 'ALL' && String(p.draftYr) !== dy) return false;
+    return true;
+  });
   list.sort((a, b) => s === 'high' ? b.high - a.high : b.cartot - a.cartot);
+
+  // Header row with sticky first 6 columns
+  const trH = document.createElement('tr');
+  const baseHeaders = ['Rank', 'Player', 'Draft', 'Career Total', 'Peak Rating', 'Peak Year'];
+  baseHeaders.forEach((lbl, idx) => {
+    const thEl = document.createElement('th');
+    thEl.textContent = lbl;
+    thEl.className = 'sticky-col' + (idx === 5 ? ' freeze-end' : '');
+    trH.appendChild(thEl);
+  });
+
+  if (showYrs) {
+    histYears.forEach(y => {
+      const isExp = expandedYears.has(y.sortYr);
+
+      if (isExp) {
+        const subLabels = ['RS', 'CQF', 'CSF', 'CF', 'FIN', 'TOT'];
+        subLabels.forEach(sl => {
+          const thSub = document.createElement('th');
+          thSub.className = 'stage-sub';
+          thSub.textContent = sl;
+          trH.appendChild(thSub);
+        });
+      }
+
+      const thYr = document.createElement('th');
+      thYr.className = 'yr-hdr' + (isExp ? ' expanded' : '');
+      thYr.textContent = y.label + (isExp ? ' −' : ' +');
+      thYr.title = isExp ? 'Click to collapse stage columns' : 'Click to expand RS / CQF / CSF / CF / FIN / TOT to the left for all players';
+      thYr.onclick = function() {
+        if (expandedYears.has(y.sortYr)) expandedYears.delete(y.sortYr);
+        else expandedYears.add(y.sortYr);
+        drawHist();
+      };
+      trH.appendChild(thYr);
+    });
+  }
+  th.innerHTML = '';
+  th.appendChild(trH);
+
+  // Body rows
   tb.innerHTML = '';
   list.slice(0, 250).forEach((p, i) => {
     const tr = document.createElement('tr');
     tr.onclick = function() { openProfile(p.player); };
-    tr.appendChild(makeCell(i + 1)); tr.appendChild(makeCell(p.player, true));
-    tr.appendChild(makeCell(p.draft)); tr.appendChild(makeCell(Math.round(p.cartot).toLocaleString(), true));
-    tr.appendChild(makeOvrCell(p.ovr, p.high)); tr.appendChild(makeCell("'" + p.yr));
+
+    const tdRk = makeCell(i + 1); tdRk.className = 'sticky-col'; tr.appendChild(tdRk);
+    const tdName = makeCell(p.player, true); tdName.className = 'sticky-col'; tr.appendChild(tdName);
+    const tdDraft = makeCell(p.draft); tdDraft.className = 'sticky-col';
+    if (String(p.draft).toUpperCase().startsWith('UD')) tdDraft.title = 'Undrafted (' + (p.draftYr || '') + ' Draft Class)';
+    tr.appendChild(tdDraft);
+    const tdTot = makeCell(Math.round(p.cartot).toLocaleString(), true); tdTot.className = 'sticky-col'; tr.appendChild(tdTot);
+    const tdPeak = makeOvrCell(p.ovr, p.high); tdPeak.className = 'sticky-col'; tr.appendChild(tdPeak);
+    const tdYr = makeCell("'" + p.yr); tdYr.className = 'sticky-col freeze-end'; tr.appendChild(tdYr);
+
+    if (showYrs) {
+      histYears.forEach(y => {
+        const sObj = p.seasonMap[y.sortYr];
+        const isExp = expandedYears.has(y.sortYr);
+
+        if (isExp) {
+          const vals = [
+            sObj && sObj.rs !== null ? fmtNum(sObj.rs, 1) : '',
+            sObj && sObj.r1 !== null ? fmtNum(sObj.r1, 1) : '',
+            sObj && sObj.r2 !== null ? fmtNum(sObj.r2, 1) : '',
+            sObj && sObj.cf !== null ? fmtNum(sObj.cf, 1) : '',
+            sObj && sObj.f !== null ? fmtNum(sObj.f, 1) : '',
+            sObj && sObj.tot !== null ? fmtNum(sObj.tot, 1) : ''
+          ];
+          vals.forEach((v, idx) => {
+            const tdS = document.createElement('td');
+            tdS.className = 'stage-val';
+            if (idx === 5 && v) tdS.style.fontWeight = '700';
+            tdS.textContent = v;
+            tr.appendChild(tdS);
+          });
+        }
+
+        const tdRtg = document.createElement('td');
+        tdRtg.style.textAlign = 'center';
+        if (sObj && sObj.rtg !== null) {
+          const sp = document.createElement('span');
+          sp.className = 'ovr ' + tier(Math.round(sObj.rtg));
+          sp.textContent = Math.round(sObj.rtg);
+          sp.title = y.label + ' (' + sObj.rtg.toFixed(2) + ')';
+          tdRtg.appendChild(sp);
+        }
+        tr.appendChild(tdRtg);
+      });
+    }
     tb.appendChild(tr);
   });
+
+  requestAnimationFrame(applyHistStickyOffsets);
 }
 
 function drawCompare() {
@@ -940,8 +1153,8 @@ function openProfile(name) {
     kItems.push(['W&A Score', p.wa.toFixed(2)], ['Age-Adjusted', p.ageAdj.toFixed(2)]);
   }
   if (h) {
-    kItems.push(['Draft', h.draft], ['Career Total (CARTOT)', Math.round(h.cartot).toLocaleString()]);
-    kItems.push(['Peak Rating (HIGH)', h.ovr + ' (' + h.high.toFixed(2) + ')'], ['Peak Year', "'" + h.yr]);
+    kItems.push(['Draft', h.draft], ['Career Total', Math.round(h.cartot).toLocaleString()]);
+    kItems.push(['Peak Rating', h.ovr + ' (' + h.high.toFixed(2) + ')'], ['Peak Year', "'" + h.yr]);
   }
   kItems.forEach(item => {
     const d = document.createElement('div'); d.className = 's-box';
@@ -949,7 +1162,6 @@ function openProfile(name) {
     kpis.appendChild(d);
   });
 
-  // Recent 3-Season Breakdown (no weight jargon)
   const sCard = document.getElementById('p-seasons-card');
   const sGrid = document.getElementById('p-seasons'); sGrid.innerHTML = '';
   if (p) {
@@ -978,7 +1190,6 @@ function openProfile(name) {
     sCard.style.display = 'none';
   }
 
-  // Historical Career Season-by-Season Table (equal fixed columns)
   const hCard = document.getElementById('p-hist-card');
   const hBody = document.getElementById('p-hist-body'); hBody.innerHTML = '';
   if (h && h.seasons && h.seasons.length) {
@@ -1013,6 +1224,7 @@ function openProfile(name) {
     hBody.innerHTML = '<div style="padding:16px;color:var(--muted);font-size:13px;">' + (h ? 'Drafted ' + h.draft + ' | Career Total: ' + Math.round(h.cartot).toLocaleString() + ' | Peak: ' + h.high.toFixed(2) + " ('" + h.yr + ')' : 'No pre-2023-24 data found for this player.') + '</div>';
   }
 
+  document.getElementById('main-wrap').classList.remove('wide-view');
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('v-profile').classList.add('active');
 }
@@ -1020,6 +1232,8 @@ function openProfile(name) {
 function goBackFromProfile() {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('v-' + lastTabId).classList.add('active');
+  document.getElementById('main-wrap').classList.toggle('wide-view', lastTabId === 'hist' || lastTabId === 'guide');
+  if (lastTabId === 'hist') requestAnimationFrame(applyHistStickyOffsets);
 }
 
 function showTab(id, btn) {
@@ -1028,7 +1242,13 @@ function showTab(id, btn) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById('v-' + id).classList.add('active');
   if (btn) btn.classList.add('active');
+  document.getElementById('main-wrap').classList.toggle('wide-view', id === 'hist' || id === 'guide');
+  if (id === 'hist') requestAnimationFrame(applyHistStickyOffsets);
 }
+
+window.addEventListener('resize', () => {
+  if (lastTabId === 'hist') applyHistStickyOffsets();
+});
 
 drawGuide();
 </script>
